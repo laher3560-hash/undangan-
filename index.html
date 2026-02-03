@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Ceremony L & H</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('cover.jpg') center/cover no-repeat;
+      position: relative;
+    }
+
+    /* overlay hitam transparan 18% */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(60, 52, 45, 0.18);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 12vh; /* bikin teks agak ke bawah */
+      text-align: center;
+      color: #2f2f2f;
+    }
+
+    .box {
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .kepada {
+      font-size: 14px;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .nama {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #8e8e8e; /* abu agak gelap */
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      background: #7a7a7a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- backsound (opsional) -->
+  <audio autoplay loop>
+    <source src="backsound.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="box">
+      <div class="kepada">Kepada Yth.</div>
+      <div class="nama" id="namaTamu">Tamu Undangan</div>
+
+      <a href="https://templatebylaaaart2.my.canva.site/the-wedding-lala-herdi-invitation-akad" class="btn">
+        Buka Undangan
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get("to");
+
+    if (nama) {
+      document.getElementById("namaTamu").innerText =
+        decodeURIComponent(nama.replace(/\+/g, " "));
+    }
+  </script>
+
+</body>
+</html>
